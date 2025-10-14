@@ -38,6 +38,17 @@ To utilize this model, you will first need to execute the first two cells of the
 To make the process user-friendly for those who are not accustomed to complex interfaces, we have designed a simple and easy-to-use interface that generates images by allowing users to check and select their desired options.
 ![Screenshot_851](https://user-images.githubusercontent.com/93876670/236658844-5f23ef2e-db0a-4a4f-a37c-143bf4f5aea3.png)
 
+## Approaches for multi-stitch embroidery image generation :
+Creating multi-stitch embroidery outputs usually requires combining several complementary control signals during both training and inference. The following workflow builds on the assets already available in this repository:
+
+1. **Collect layered training data.** Group your images by stitch families (for example, satin, chain, couching) and capture the corresponding sketch, segmentation mask, or structural guide for every layer. This allows the DreamBooth fine-tuning notebook to learn stitch-specific texture vocabularies while preserving spatial alignment.
+2. **Fine-tune multiple concepts.** Use the `fast_DreamBooth.ipynb` notebook to train separate sessions per stitch type by assigning unique token identifiers (such as `tarzSatin`, `tarzChain`). You can later merge the resulting checkpoints or load them sequentially in the inference notebook to blend appearances.
+3. **Leverage ControlNet or conditioning maps.** Feed your stitch guides (edge maps, depth maps, or pattern layouts) into ControlNet when launching a session. This constrains the diffusion process so that each stitch overlay follows the intended path while retaining Moroccan motifs.
+4. **Compose prompts hierarchically.** When running the Gradio interface, build prompts that reference the token identifiers in the order the stitches should appear (e.g., `tarzSatin base with tarzChain border`). Layering prompts with different guidance scales encourages clean separation between foreground and decorative stitching.
+5. **Post-process composite passes.** If you prefer separate control of colors or metallic threads, render several images with different emphasis settings and combine them with alpha blending in an editor such as Krita or Photoshop. This mirrors how multi-stitch embroidery is assembled in real workshops.
+
+Following these steps you can extend the current Tarz generator toward rich, multi-technique embroidery scenes without rewriting the notebooks, while still benefiting from the existing DreamBooth and Gradio workflows.
+
 # Resources :
 Link to the drive where the fine-tuned model is saved : https://drive.google.com/drive/folders/17QyMYo6zaVPiIN6fev0PPBfC2_fqWeLu?usp=share_link
 
